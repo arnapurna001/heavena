@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavena | Luxury Hotel & Resort</title>
+    <style>
+        /* Modern Reset & Base Styles */
+        :root {
+            --primary-dark: #0a1128;
+            /* Deep Navy */
+            --primary-light: #1c2a4f;
+            --accent-gold: #cfb53b;
+            /* Classic Gold */
+            --accent-gold-light: #f4eeb1;
+            --text-light: #fefefe;
+            --text-dim: #b0b8c4;
+            --font-main: 'Segoe UI', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--accent-gold);
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(207, 181, 59, 0.2);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .book-btn {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 0.7rem 1.5rem;
+            border-radius: 2px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .book-btn:hover {
+            background-color: var(--accent-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(207, 181, 59, 0.3);
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 17, 40, 0.4), rgba(10, 17, 40, 0.7)), url('assets/hotel_exterior.png') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dim);
+            letter-spacing: 0.2em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections General */
+        section {
+            padding: 8rem 5%;
+        }
+
+        /* Rooms Section */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .room-card {
+            background-color: var(--primary-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        .room-img-wrapper {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .room-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .room-card:hover .room-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .room-info {
+            padding: 2rem;
+        }
+
+        .room-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .room-price {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .room-desc {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .room-features {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+        }
+
+        /* Amenities Section */
+        #amenities {
+            background-color: #0d162e;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .amenities-content {
+            flex: 1;
+        }
+
+        .amenities-img {
+            flex: 1;
+            position: relative;
+        }
+
+        .amenities-img::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent-gold);
+            z-index: 0;
+            transition: var(--transition);
+        }
+
+        .amenities-img:hover::before {
+            top: 10px;
+            left: 10px;
+        }
+
+        .amenities-img img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .amenities-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .amenity-icon {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        /* Booking Section */
+        #booking {
+            background: linear-gradient(rgba(10, 17, 40, 0.9), rgba(10, 17, 40, 0.9)), url('assets/hotel_exterior.png') fixed center/cover;
+            text-align: center;
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(28, 42, 79, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(10, 17, 40, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--accent-gold);
+            background: rgba(10, 17, 40, 1);
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 1rem;
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--primary-light);
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid var(--accent-gold);
+            max-width: 500px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .close-modal {
+            margin-top: 2rem;
+            background: transparent;
+            border: 1px solid var(--text-dim);
+            color: var(--text-light);
+            padding: 0.5rem 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            #amenities {
+                flex-direction: column;
+            }
+
+            .amenities-img {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            /* Simplified mobile handling */
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HEAVENA</div>
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#amenities">Amenities</a>
+            <a href="#booking" class="book-btn">Book Now</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-subtitle">WELCOME TO PARADISE</div>
+        <h1>Experience Absolute Luxury</h1>
+        <p style="max-width: 600px; margin: 1.5rem 0; color: #b0b8c4; font-size: 1.1rem;">
+            Immerse yourself in a world where elegance fits nature. Heavena offers an escape like no other, defining the
+            new standard of opulence.
+        </p>
+        <a href="#booking" class="book-btn" style="padding: 1rem 2.5rem;">START YOUR JOURNEY</a>
+    </section>
+
+    <section id="rooms">
+        <div style="text-align: center;">
+            <h2>Our Sanctuaries</h2>
+            <p style="color: var(--text-dim);">Curated for comfort, designed for awe.</p>
+        </div>
+
+        <div class="rooms-grid">
+            <div class="room-card" onclick="selectRoom('Deluxe Ocean View')">
+                <div class="room-img-wrapper">
+                    <img src="assets/deluxe_room.png" alt="Deluxe Room">
+                </div>
+                <div class="room-info">
+                    <h3 class="room-title">Deluxe Ocean View</h3>
+                    <span class="room-price">$450 / Night</span>
+                    <p class="room-desc">Wake up to the sound of waves. 50sqm of pure elegance with a private balcony
+                        and premium amenities.</p>
+                    <div class="room-features">
+                        <span>King Bed</span> • <span>Ocean View</span> • <span>Smart Control</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="room-card" onclick="selectRoom('Presidential Suite')">
+                <div class="room-img-wrapper">
+                    <img src="assets/presidential_suite.png" alt="Presidential Suite">
+                </div>
+                <div class="room-info">
+                    <h3 class="room-title">Presidential Suite</h3>
+                    <span class="room-price">$1,200 / Night</span>
+                    <p class="room-desc">The pinnacle of luxury. 120sqm penthouse with private jacuzzi, butler service,
+                        and panoramic vistas.</p>
+                    <div class="room-features">
+                        <span>2 Bedrooms</span> • <span>Jacuzzi</span> • <span>Butler Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="amenities">
+        <div class="amenities-img">
+            <img src="assets/amenities_pool.png" alt="Infinity Pool">
+        </div>
+        <div class="amenities-content">
+            <h2>Unmatched Amenities</h2>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">
+                From our world-class infinity pool to our Michelin-star dining, every corner of Heavena is crafted to
+                indulge your senses.
+            </p>
+            <div class="amenities-list">
+                <div class="amenity-item"><span class="amenity-icon">★</span> Infinity Pool</div>
+                <div class="amenity-item"><span class="amenity-icon">★</span> Private Beach</div>
+                <div class="amenity-item"><span class="amenity-icon">★</span> Spa & Wellness</div>
+                <div class="amenity-item"><span class="amenity-icon">★</span> Fine Dining</div>
+                <div class="amenity-item"><span class="amenity-icon">★</span> Concierge 24/7</div>
+                <div class="amenity-item"><span class="amenity-icon">★</span> Yacht Charter</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="booking-container">
+            <h2>Reserve Your Stay</h2>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">Your path to tranquility begins here.</p>
+
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Check-in Date</label>
+                    <input type="date" required id="checkin">
+                </div>
+                <div class="form-group">
+                    <label>Check-out Date</label>
+                    <input type="date" required id="checkout">
+                </div>
+                <div class="form-group">
+                    <label>Guests</label>
+                    <select id="guests">
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4+ Guests</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="roomType">
+                        <option value="Deluxe Ocean View">Deluxe Ocean View</option>
+                        <option value="Presidential Suite">Presidential Suite</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Special Requests</label>
+                    <input type="text" placeholder="Champagne on arrival, Airport pickup..." id="requests">
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Heavena Hotel & Resort. All rights reserved.</p>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">✓</div>
+            <h3 style="color: var(--accent-gold); margin-bottom: 1rem;">Booking Confirmed</h3>
+            <p id="modalMessage" style="color: var(--text-dim);">Thank you for choosing Heavena. We look forward to
+                welcoming you.</p>
+            <button class="close-modal" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth Scroll & Active Nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Sticky Nav logic
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '1rem 5%';
+                nav.style.background = 'rgba(10, 17, 40, 0.98)';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.padding = '1.5rem 5%';
+                nav.style.background = 'rgba(10, 17, 40, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Dynamic Date Validation
+        const checkin = document.getElementById('checkin');
+        const checkout = document.getElementById('checkout');
+
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        checkin.min = today;
+        checkout.min = today;
+
+        checkin.addEventListener('change', () => {
+            checkout.min = checkin.value;
+        });
+
+        // Booking Logic (DHTML)
+        function selectRoom(roomName) {
+            document.getElementById('roomType').value = roomName;
+            document.querySelector('#booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerText;
+
+            // Simulate processing
+            btn.innerText = 'Processing...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                const room = document.getElementById('roomType').value;
+                const date = document.getElementById('checkin').value;
+                document.getElementById('modalMessage').innerText = `You have successfully booked the ${room} for ${date}. A confirmation email has been sent.`;
+                document.getElementById('successModal').classList.add('active');
+
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                e.target.reset();
+            }, 1500);
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>
